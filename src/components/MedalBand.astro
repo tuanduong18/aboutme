@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import flatlay from '../assets/photos/medal-flatlay.jpg';
+import { profile } from '../data/profile';
+---
+<figure class="band">
+  <!-- Full frame, never cropped. -->
+  <Image
+    src={flatlay}
+    alt="Dozens of medals laid out edge to edge on their ribbons, with the IPhO 2023 silver in the centre."
+    widths={[640, 960, 1280, 1600, 2047]}
+    sizes="100vw"
+    class="img"
+  />
+  <figcaption class="wrap">
+    By 2023, <a href={profile.vov} rel="noopener">VOV</a> counted more than 80 gold medals and championship cups. The IPhO silver sits in the middle.
+  </figcaption>
+</figure>
+
+<style>
+  .band { margin-bottom: var(--section); }
+  .img { width: 100%; height: auto; background: var(--surface); }
+  figcaption { max-width: var(--wide); margin-top: var(--space-xs); }
+</style>

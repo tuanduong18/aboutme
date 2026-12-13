@@ -1,0 +1,24 @@
+---
+import { profile } from '../data/profile';
+---
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="inner">
+      <h2 id="about-title">About</h2>
+      <div class="text">
+        <p>I'm {profile.preferredName} (<span class="vn" lang="vi">{profile.nameVi}</span>). I grew up in Hải Phòng, the port city in northern Vietnam known for its red flame trees, which is where this page's red comes from. I've been based in Singapore since 2024.</p>
+        <p><b>Off the clock:</b> football, badminton, swimming, and <span lang="vi">đá cầu</span>, the Vietnamese game of keeping a shuttlecock in the air with your feet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { padding-block: 0 var(--section); }
+  .inner { display: grid; gap: var(--space-m); border-top: 1px solid var(--ink); padding-top: var(--space-m); }
+  @media (min-width: 760px) { .inner { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-xl); } }
+  h2 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; }
+  .text { display: grid; gap: var(--space-m); max-width: 62ch; font-size: var(--step-1); line-height: 1.55; }
+  .vn { font-family: var(--display); font-style: italic; }
+  b { font-weight: 600; }
+</style>

@@ -1,0 +1,36 @@
+---
+import CopyEmail from './CopyEmail.astro';
+import { profile, resume } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h2 id="contact-title">Open to Summer 2027 internships in backend or data infrastructure.</h2>
+    <p>Full-time from 10 May to 1 Aug 2027. Email is the fastest way to reach me, and my résumé has the full work history.</p>
+    <div class="actions">
+      {resume.exists && <a class="btn btn-light" href={resume.href}>Résumé (PDF)</a>}
+      <CopyEmail id="footer" />
+    </div>
+    <div class="links">
+      <a href={profile.linkedin} rel="noopener">LinkedIn</a>
+      <a href={profile.github} rel="noopener">GitHub</a>
+    </div>
+    <p class="fine">© {year} {profile.name}</p>
+  </div>
+</footer>
+
+<style>
+  .contact { background: var(--ink); color: var(--on-ink); }
+  .wrap { padding-block: var(--section); display: grid; gap: var(--space-l); }
+  h2 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; max-width: 22ch; }
+  p { max-width: 52ch; }
+  a { color: var(--on-ink); text-decoration-color: var(--phuong); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); }
+  .actions :global(.btn-primary), .btn-light { background: var(--on-ink); color: var(--ink); border: 1.5px solid var(--on-ink); }
+  .actions :global(.btn-primary:hover), .btn-light:hover { background: var(--phuong); border-color: var(--phuong); color: var(--on-ink); }
+  .actions :global(.status) { color: var(--on-ink); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); font-weight: 500; }
+  .links a { padding-block: 0.4rem; }
+  .fine { font-size: 0.78rem; opacity: 0.75; }
+  .contact :focus-visible { outline-color: var(--on-ink); }
+</style>

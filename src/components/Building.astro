@@ -1,0 +1,46 @@
+---
+// Ultimate Tracker is the one project that is NOT on the résumé, so it gets the space here.
+// Facts: context/projects/ultimate-tracker.md. Only the finance domain is built; don't oversell.
+---
+<section class="build" id="building" aria-labelledby="build-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label muted">Not on my résumé</p>
+      <h2 id="build-title">What I build on my own time</h2>
+    </div>
+    <div class="grid">
+      <div>
+        <p class="meta">Solo · Jun 2026 – present · Live</p>
+        <h3>Ultimate Tracker</h3>
+        <p class="lead">I built Ultimate Tracker to replace BudgetBuddy, the expense app I made with a teammate for NUS Orbital, for my own day-to-day use.</p>
+        <p>So far it covers money: expenses, categories, multi-currency budgets, subscriptions that renew into expenses, reminders and spreadsheet export. Fitness and time tracking are planned next.</p>
+        <p class="go">
+          <a href="https://ultimate-tracker-one.vercel.app" rel="noopener">Open the live app</a>
+          <a href="https://github.com/tuanduong18/ultimate-tracker" rel="noopener">Read the code on GitHub</a>
+        </p>
+      </div>
+      <dl class="spec">
+        <div><dt>Stack</dt><dd>Next.js 16 and TypeScript on Vercel · FastAPI in Docker on Render · Supabase Postgres and Auth · Sentry</dd></div>
+        <div><dt>Tests</dt><dd><span class="mono">24</span> backend test files (pytest, unit and integration) and <span class="mono">35</span> frontend test files</dd></div>
+        <div><dt>CI</dt><dd>ruff and mypy, plus checks that every migration applies, reverses cleanly, leaves a single head and matches the models</dd></div>
+        <div><dt>Decisions</dt><dd><span class="mono">3</span> architecture decision records in the repo</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { padding-block: 0 var(--section); }
+  .grid { display: grid; gap: var(--space-l); }
+  @media (min-width: 860px) { .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); } }
+  .meta { font-size: var(--step--1); color: var(--ink-2); }
+  h3 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; margin-top: 0.3rem; }
+  .lead { font-family: var(--display); font-size: var(--step-1); line-height: 1.45; margin-top: var(--space-m); max-width: 52ch; }
+  p + p { margin-top: var(--space-s); }
+  .go { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); font-weight: 500; margin-top: var(--space-m); }
+  .go a { padding-block: 0.4rem; }
+  .spec { margin: 0; display: grid; gap: var(--space-s); align-content: start; border-top: 1px solid var(--rule); padding-top: var(--space-m); }
+  dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  dd { margin: 0.15rem 0 0; font-size: 0.97em; }
+  .mono { font-size: 0.86rem; }
+</style>

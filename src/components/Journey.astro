@@ -1,0 +1,37 @@
+---
+import Chapter from './Chapter.astro';
+import { chapters } from '../data/journey';
+
+const legend = [
+  { kind: 'gold', label: 'Gold or first place' },
+  { kind: 'silver', label: 'Silver' },
+  { kind: 'ring', label: 'Honourable mention' },
+  { kind: 'honour', label: 'State honour' },
+];
+---
+<section class="journey" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="label muted">2016 → 2024</p>
+      <h2 id="journey-title">How I got here</h2>
+      <p class="dek">Five chapters, each with only its headline results.</p>
+    </div>
+    <ul class="legend" aria-label="Result markers">
+      {legend.map((l) => <li><span class:list={['mk', l.kind]} aria-hidden="true"></span>{l.label}</li>)}
+    </ul>
+    <div class="chapters">
+      {chapters.map((c, i) => <Chapter chapter={c} flip={i % 2 === 1} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { padding-block: 0 var(--section); }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m);
+    margin: calc(-1 * var(--space-l)) 0 var(--space-xl); padding: 0; list-style: none;
+    font-size: var(--step--1); color: var(--ink-2);
+  }
+  .legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .chapters { display: grid; gap: var(--section); }
+</style>

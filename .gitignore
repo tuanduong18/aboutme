@@ -1,0 +1,17 @@
+# Personal material that must never be committed
+raw-data/
+context/
+.claude/
+docs/
+
+# Build artefacts
+node_modules/
+dist/
+.astro/
+
+# Local environment and OS files
+.env
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+---
+import { profile } from '../data/profile';
+---
+<section class="factbar" aria-label="At a glance">
+  <div class="wrap">
+    <dl>
+      <div><dt>Now</dt><dd><strong>{profile.degree}</strong>Graduating {profile.graduation}</dd></div>
+      <div><dt>Looking for</dt><dd><strong>{profile.lookingFor}</strong>{profile.focus}</dd></div>
+      <div><dt>Available</dt><dd><strong>{profile.available}</strong>Full-time, in Singapore</dd></div>
+      <div><dt>Work history</dt><dd><strong>On my résumé</strong>Including my 2026 internship at Aastar Trading</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .wrap { padding-block: 0 var(--section); }
+  dl {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    margin: 0; border-block: 1px solid var(--ink);
+  }
+  dl > div { padding: var(--space-m) var(--space-m) var(--space-m) 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+  dl > div:last-child { border-bottom: 0; }
+  @media (min-width: 900px) {
+    dl > div { border-bottom: 0; border-right: 1px solid var(--rule); padding-left: var(--space-m); }
+    dl > div:first-child { padding-left: 0; }
+    dl > div:last-child { border-right: 0; }
+  }
+  dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+  dd { margin: 0.3rem 0 0; font-size: var(--step--1); line-height: 1.5; }
+  strong { display: block; font-family: var(--display); font-weight: 500; font-size: var(--step-1); line-height: 1.25; }
+</style>
