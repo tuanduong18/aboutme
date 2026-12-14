@@ -31,15 +31,31 @@ const jobs = [
     extract: { left: 0, top: 120, width: 1200, height: 1066 } },
   // Labour Order presentation, Presidential Palace, Hanoi.
   { src: raw('Additional pictures', 'HCLD.jpg'), dest: out('labour-order.jpg'), width: 1600 },
+  // Recent photo of Duong (sent 2026-12-13), closes the "2024–now" chapter. Kept whole here;
+  // the page frames it 4:5 from the bottom, trimming only sky.
+  { src: raw('Recent photo.jpg'), dest: out('recent.jpg') },
+  // Ultimate Tracker finance dashboard, the owner's own data (approved for public use 2026-12-13).
+  // PNG keeps the UI text crisp; Astro still serves WebP.
+  { src: raw('Ultimate Tracker finance.png'), dest: out('ultimate-tracker.png'), format: 'png' },
 ];
 
 for (const job of jobs) {
   let img = sharp(job.src).rotate(); // apply EXIF orientation
   if (job.extract) img = img.extract(job.extract);
   if (job.width) img = img.resize({ width: job.width, withoutEnlargement: true });
-  const info = await img.jpeg({ quality: 82, mozjpeg: true }).toFile(job.dest);
+  img = job.format === 'png' ? img.png({ compressionLevel: 9 }) : img.jpeg({ quality: 82, mozjpeg: true });
+  const info = await img.toFile(job.dest);
   console.log(`${path.basename(job.dest)}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);
 }
+
+// Home-screen icon for iOS: the favicon in its light-theme colours, 180x180.
+const touch = path.join(root, 'public', 'apple-touch-icon.png');
+const touchInfo = await sharp(path.join(root, 'public', 'favicon.svg'), { density: 300 })
+  .resize(180, 180)
+  .flatten({ background: '#f4f6f9' })
+  .png()
+  .toFile(touch);
+console.log(`apple-touch-icon.png: ${touchInfo.width}x${touchInfo.height}, ${Math.round(touchInfo.size / 1024)} KB`);
 
 // Link-preview image: the medal flat-lay fitted inside 1200x630 on the page colour. Contain, never crop.
 const og = path.join(root, 'public', 'og.jpg');

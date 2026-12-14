@@ -14,13 +14,22 @@ import { profile } from '../data/profile';
 
 <style>
   .wrap { padding-block: 0 var(--section); }
+  /* One column on phones, 2 × 2 on tablets, one row of four from 900 px. (An auto-fit grid
+     wrapped 3 + 1 on tablets and left "Work history" alone on its own row.) */
   dl {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    display: grid; grid-template-columns: minmax(0, 1fr);
     margin: 0; border-block: 1px solid var(--ink);
   }
   dl > div { padding: var(--space-m) var(--space-m) var(--space-m) 0; border-bottom: 1px solid var(--rule); min-width: 0; }
   dl > div:last-child { border-bottom: 0; }
+  @media (min-width: 560px) and (max-width: 899px) {
+    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    dl > div:nth-child(odd) { border-right: 1px solid var(--rule); }
+    dl > div:nth-child(even) { padding-left: var(--space-m); }
+    dl > div:nth-child(n + 3) { border-bottom: 0; }
+  }
   @media (min-width: 900px) {
+    dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     dl > div { border-bottom: 0; border-right: 1px solid var(--rule); padding-left: var(--space-m); }
     dl > div:first-child { padding-left: 0; }
     dl > div:last-child { border-right: 0; }

@@ -1,0 +1,51 @@
+---
+// Behaviour for every CopyEmail button on the page. Base.astro renders this once, at the very end
+// of <body>, after all the buttons exist.
+//
+// Why not inside CopyEmail.astro: browsers may paint when the parser reaches a script. With the
+// script inside the hero's button row, the first frame on desktop showed the hero without its
+// photo; when the photo arrived the hero grew 165 px and the scrollbar appeared, a layout shift
+// of 0.088. Inline on purpose: Astro 7.4.13 failed to resolve a bundled component script.
+---
+<script is:inline>
+  (() => {
+  const select = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+  };
+
+  for (const root of document.querySelectorAll('[data-copy-root]')) {
+    const button = root.querySelector('[data-copy]');
+    const status = root.querySelector('[data-copy-status]');
+    const text = root.querySelector('[data-copy-text]');
+    if (!button || !status) continue;
+
+    let timer;
+    const say = (msg) => {
+      status.textContent = msg;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = ''), 2600);
+    };
+    const fallback = () => {
+      if (text) {
+        select(text);
+        say('Selected. Press Ctrl+C (or ⌘C) to copy.');
+      } else {
+        say(`Couldn't copy. The address is ${button.dataset.copy ?? ''}`);
+      }
+    };
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        say('Copied');
+      } catch {
+        fallback();
+      }
+    });
+  }
+  })();
+</script>

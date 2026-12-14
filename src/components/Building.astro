@@ -1,6 +1,12 @@
 ---
 // Ultimate Tracker is the one project that is NOT on the résumé, so it gets the space here.
-// Facts: context/projects/ultimate-tracker.md. Only the finance domain is built; don't oversell.
+// Facts: context/projects/ultimate-tracker.md, refreshed from the public repo on 2026-12-13
+// (6 ADRs, Android 0.2.0 released 23 Nov 2026, Sentry no longer used). Only the finance domain
+// is built; don't oversell. Say it's for the owner's own use; don't imply other users.
+import { Image } from 'astro:assets';
+import shot from '../assets/photos/ultimate-tracker.png';
+
+const repo = 'https://github.com/tuanduong18/ultimate-tracker';
 ---
 <section class="build" id="building" aria-labelledby="build-title">
   <div class="wrap">
@@ -8,22 +14,41 @@
       <p class="label muted">Not on my résumé</p>
       <h2 id="build-title">What I build on my own time</h2>
     </div>
+
+    <figure class="shot">
+      <Image
+        src={shot}
+        alt="Ultimate Tracker's finance dashboard in dark mode: two donut charts comparing spending by category in November and December 2026, a bar chart of daily spending, a list of recent expenses, and monthly budgets with progress bars."
+        widths={[640, 960, 1280, 1846]}
+        sizes="(min-width: 1216px) 1136px, 100vw"
+        class="shot-img"
+      />
+      <figcaption>The web app's finance dashboard, with my own spending for November and December 2026.</figcaption>
+    </figure>
+
     <div class="grid">
       <div>
-        <p class="meta">Solo · Jun 2026 – present · Live</p>
+        <p class="meta">Solo · Since Jun 2026 · Web and Android</p>
         <h3>Ultimate Tracker</h3>
         <p class="lead">I built Ultimate Tracker to replace BudgetBuddy, the expense app I made with a teammate for NUS Orbital, for my own day-to-day use.</p>
-        <p>So far it covers money: expenses, categories, multi-currency budgets, subscriptions that renew into expenses, reminders and spreadsheet export. Fitness and time tracking are planned next.</p>
+        <p>So far it covers money: expenses, categories, multi-currency budgets, subscriptions that renew into expenses, reminders and spreadsheet export. It runs on the web and as an Android app, both on the same backend. Fitness and time tracking come next.</p>
+
         <p class="go">
           <a href="https://ultimate-tracker-one.vercel.app" rel="noopener">Open the live app</a>
-          <a href="https://github.com/tuanduong18/ultimate-tracker" rel="noopener">Read the code on GitHub</a>
+          <a href={repo} rel="noopener">Read the code on GitHub</a>
         </p>
+
+        <div class="decision">
+          <p class="label muted">One decision</p>
+          <p>The web and Android apps each kept hand-written copies of the API's types, and nothing checked them against the backend. Now both are generated from the backend's OpenAPI schema by a generator of about 240 lines I wrote (openapi-typescript didn't support TypeScript 7), and CI fails when anything drifts. As a test, renaming one field and retyping one amount caused 40 type errors on the web and 26 on Android.</p>
+          <p><a href={`${repo}/blob/main/docs/adr/0005-generated-api-types.md`} rel="noopener">Read the decision record</a></p>
+        </div>
       </div>
       <dl class="spec">
-        <div><dt>Stack</dt><dd>Next.js 16 and TypeScript on Vercel · FastAPI in Docker on Render · Supabase Postgres and Auth · Sentry</dd></div>
-        <div><dt>Tests</dt><dd><span class="mono">24</span> backend test files (pytest, unit and integration) and <span class="mono">35</span> frontend test files</dd></div>
-        <div><dt>CI</dt><dd>ruff and mypy, plus checks that every migration applies, reverses cleanly, leaves a single head and matches the models</dd></div>
-        <div><dt>Decisions</dt><dd><span class="mono">3</span> architecture decision records in the repo</dd></div>
+        <div><dt>Stack</dt><dd>Next.js 16 and TypeScript on Vercel · Expo (React Native) for Android · FastAPI in Docker on Render · Supabase Postgres and Auth</dd></div>
+        <div><dt>Tests</dt><dd>Unit and integration tests (pytest) against a real Postgres in CI, plus test suites for both apps</dd></div>
+        <div><dt>CI</dt><dd>One pipeline each for the backend, web and Android. Every migration must apply, reverse cleanly, leave a single head and match the models</dd></div>
+        <div><dt>Decisions</dt><dd><a href={`${repo}/tree/main/docs/adr`} rel="noopener"><span class="mono">6</span> architecture decision records</a> in the repo</dd></div>
       </dl>
     </div>
   </div>
@@ -31,13 +56,32 @@
 
 <style>
   .wrap { padding-block: 0 var(--section); }
+
+  /* Screenshot: a quiet frame so the dark UI sits well on both themes. */
+  .shot { margin-bottom: var(--space-xl); }
+  .shot-img {
+    width: 100%; height: auto; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 2px oklch(0.2 0.03 262 / 0.08), 0 12px 32px -12px oklch(0.2 0.03 262 / 0.25);
+  }
+  .shot figcaption { max-width: 41.9em; }
+
   .grid { display: grid; gap: var(--space-l); }
   @media (min-width: 860px) { .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); } }
   .meta { font-size: var(--step--1); color: var(--ink-2); }
   h3 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; margin-top: 0.3rem; }
-  .lead { font-family: var(--display); font-size: var(--step-1); line-height: 1.45; margin-top: var(--space-m); max-width: 52ch; }
+  .lead { font-family: var(--display); font-size: var(--step-1); line-height: 1.45; margin-top: var(--space-m); max-width: 28.8em; }
   p + p { margin-top: var(--space-s); }
-  .go { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); font-weight: 500; margin-top: var(--space-m); }
+  .grid > div > p { max-width: 40.6em; }
+
+  .decision {
+    margin-top: var(--space-l); padding-left: var(--space-m); border-left: 3px solid var(--phuong);
+    display: grid; gap: var(--space-xs); max-width: 40.6em;
+  }
+  .decision p + p { margin-top: 0; }
+  .decision a { font-weight: 600; }
+
+  .go { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); font-weight: 600; margin-top: var(--space-m); }
   .go a { padding-block: 0.4rem; }
   .spec { margin: 0; display: grid; gap: var(--space-s); align-content: start; border-top: 1px solid var(--rule); padding-top: var(--space-m); }
   dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }

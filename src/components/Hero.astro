@@ -7,16 +7,22 @@ import { profile, resume } from '../data/profile';
 // Headline words. The last three carry the accent underline. Each word "settles" once on load.
 const plain = ['From', 'a', 'maths', 'gold', 'at', '10'];
 const marked = ['to', 'IPhO', 'silver.'];
+// The headline always sets as three lines: "From a maths / gold at 10 to / IPhO silver." It breaks
+// there naturally on phones and desktop; fixing the breaks means the fallback font, which runs
+// narrower than Newsreader at this size, can't wrap it into two lines and then jump to three when
+// the web font arrives (that was the hero's layout shift). The space before each <br> keeps the
+// words apart for search engines and screen readers.
+const breakAfter = new Set(['maths', 'to']);
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="copy">
       <p class="label kicker">NUS Computer Science · Singapore</p>
       <h1 id="hero-title">
-        {plain.map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}</>)}
-        <span class="mark">{marked.map((w, i) => <><span class="w" style={`--i:${plain.length + i}`}>{w}</span>{i < marked.length - 1 ? ' ' : ''}</>)}</span>
+        {plain.map((w, i) => <><span class="w" style={`--i:${i}`}>{w}</span>{' '}{breakAfter.has(w) && <br />}</>)}
+        <span class="mark">{marked.map((w, i) => <><span class="w" style={`--i:${plain.length + i}`}>{w}</span>{i < marked.length - 1 && <>{' '}{breakAfter.has(w) && <br />}</>}</>)}</span>
       </h1>
-      <p class="standfirst">My résumé covers the work. This page covers the rest: the olympiads I grew up on, and what I build on my own time.</p>
+      <p class="standfirst">I started coding at NUS in 2024, from almost zero. Now I'm looking for a <strong>backend or data-infrastructure internship, {profile.available}.</strong></p>
       <div class="cta">
         {resume.exists && <a class="btn btn-primary" href={resume.href}>Résumé (PDF)</a>}
         <CopyEmail id="hero" variant={resume.exists ? 'ghost' : 'primary'} showAddress={false} />
@@ -30,7 +36,7 @@ const marked = ['to', 'IPhO', 'silver.'];
         src={medalWall}
         alt="A wall of competition medals on coloured ribbons, with trophies and crystal plaques on a table below."
         widths={[480, 720, 960, 1280, 1600]}
-        sizes="(min-width: 1216px) 460px, (min-width: 900px) 38vw, 100vw"
+        sizes="(min-width: 1216px) 460px, (min-width: 640px) 38vw, 100vw"
         priority
         class="photo"
       />
@@ -41,8 +47,18 @@ const marked = ['to', 'IPhO', 'silver.'];
 
 <style>
   .wrap { display: grid; gap: var(--space-l); padding-block: clamp(2.25rem, 1.5rem + 3vw, 4.5rem) var(--space-l); }
+  /* Two columns from tablet width up. Below 900 px the photo column is narrow, so the text
+     aligns to the top instead of the bottom; a full-width portrait photo there was ~1,100 px tall
+     and pushed the fact bar two screens down. */
+  @media (min-width: 640px) {
+    .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+  }
   @media (min-width: 900px) {
-    .wrap { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: end; }
+    .wrap { align-items: end; }
+    /* The text column lines up with the bottom of the photo and its caption, so a caption that
+       wraps to one more line in the fallback font moved the whole column when the web font
+       arrived (1180–1366 px wide). Reserving three lines keeps it still. */
+    figcaption { min-height: calc(3lh); }
   }
   .kicker { color: var(--phuong); margin-bottom: var(--space-m); }
   h1 {
@@ -55,7 +71,8 @@ const marked = ['to', 'IPhO', 'silver.'];
     background-repeat: no-repeat; background-position: 0 92%; background-size: 100% 0.07em;
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
-  .standfirst { font-family: var(--display); font-size: var(--step-2); line-height: 1.3; margin-top: var(--space-l); max-width: 34ch; }
+  .standfirst { font-family: var(--display); font-size: var(--step-2); line-height: 1.3; margin-top: var(--space-l); max-width: 19.15em; }
+  .standfirst strong { font-weight: 600; }
   .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); margin-top: var(--space-l); }
   .email { margin-top: var(--space-s); font-size: 0.9rem; overflow-wrap: anywhere; }
   /* Never crop the medal photo: it keeps its own aspect ratio. */

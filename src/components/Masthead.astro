@@ -1,10 +1,11 @@
 ---
 import { profile } from '../data/profile';
+// Root-relative so the links also work from the 404 page; on the home page they still just scroll.
 const links = [
-  { href: '#journey', label: 'Journey' },
-  { href: '#building', label: 'Building' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#journey', label: 'Journey' },
+  { href: '/#building', label: 'Building' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ];
 ---
 <header class="masthead">
@@ -26,6 +27,6 @@ const links = [
   }
   .name { font-family: var(--display); font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; text-decoration: none; }
   ul { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); list-style: none; margin: 0; padding: 0; }
-  nav a { display: inline-block; text-decoration: none; font-size: var(--step--1); font-weight: 500; padding-block: 0.6rem; }
+  nav a { display: inline-block; text-decoration: none; font-size: var(--step--1); font-weight: 600; padding-block: 0.6rem; }
   nav a:hover { text-decoration: underline; }
 </style>

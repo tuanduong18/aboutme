@@ -17,12 +17,14 @@ export const profile = {
   graduation: 'May 2028',
   lookingFor: 'Summer 2027 internship',
   focus: 'Backend or data infrastructure',
-  available: '10 May – 1 Aug 2027',
+  available: '10\u00A0May\u00A0– 1\u00A0Aug 2027', // \u00A0 = non-breaking space: "10 May –" and "1 Aug" stay together, so no line starts with the dash
   updated: 'December 2026',
 };
 
-// The résumé button appears only once the owner drops their PDF at public/resume.pdf.
+// The résumé buttons appear only while the PDF exists. The file name is what a recruiter's
+// download folder shows, so it carries the full name rather than a generic "resume.pdf".
+const resumeFile = 'Nguyen-Tuan-Duong-Resume.pdf';
 export const resume = {
-  href: '/resume.pdf',
-  exists: fs.existsSync(path.join(process.cwd(), 'public', 'resume.pdf')),
+  href: `/${resumeFile}`,
+  exists: fs.existsSync(path.join(process.cwd(), 'public', resumeFile)),
 };

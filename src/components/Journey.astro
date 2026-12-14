@@ -5,18 +5,19 @@ import { chapters } from '../data/journey';
 const legend = [
   { kind: 'gold', label: 'Gold or first place' },
   { kind: 'silver', label: 'Silver' },
-  { kind: 'ring', label: 'Honourable mention' },
+  { kind: 'ring', label: 'Honourable mention' }, // same spelling as the results it labels
   { kind: 'honour', label: 'State honour' },
 ];
 ---
 <section class="journey" id="journey" aria-labelledby="journey-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label muted">2016 → 2024</p>
+      <p class="label muted">2016 → now</p>
       <h2 id="journey-title">How I got here</h2>
-      <p class="dek">Five chapters, each with only its headline results.</p>
+      <p class="dek">Ten years, from maths contests to physics olympiads to code.</p>
     </div>
-    <ul class="legend" aria-label="Result markers">
+    <!-- Hidden from screen readers: the markers are decorative, and every result says its medal in words. -->
+    <ul class="legend" aria-hidden="true">
       {legend.map((l) => <li><span class:list={['mk', l.kind]} aria-hidden="true"></span>{l.label}</li>)}
     </ul>
     <div class="chapters">

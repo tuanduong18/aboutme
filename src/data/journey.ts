@@ -6,9 +6,13 @@ import simoc from '../assets/photos/simoc-2019.jpg';
 import apho from '../assets/photos/apho-2023.jpg';
 import ipho from '../assets/photos/ipho-2023.jpg';
 import labourOrder from '../assets/photos/labour-order.jpg';
+import recent from '../assets/photos/recent.jpg';
 
-/** gold = gold or first place · silver · ring = honourable mention · honour = state honour */
-export type ResultKind = 'gold' | 'silver' | 'ring' | 'honour';
+/**
+ * gold = gold or first place · silver · ring = honourable mention · honour = state honour ·
+ * plain = a milestone that isn't a contest result (short dash, not in the legend)
+ */
+export type ResultKind = 'gold' | 'silver' | 'ring' | 'honour' | 'plain';
 
 export interface Result {
   kind: ResultKind;
@@ -21,8 +25,11 @@ export interface Photo {
   src: ImageMetadata;
   alt: string;
   caption: string;
-  /** Aspect-ratio treatment of the frame; omit to keep the photo's own ratio. */
-  frame?: 'square';
+  /**
+   * Aspect-ratio treatment of the frame; omit to keep the photo's own ratio.
+   * portrait = 4:5 anchored to the bottom edge. Never use a frame on medal or trophy photos.
+   */
+  frame?: 'square' | 'portrait';
 }
 
 export interface Chapter {
@@ -34,6 +41,7 @@ export interface Chapter {
   quote?: { vi: string; en: string; lead: string; after: string };
   results: Result[];
   photos: Photo[];
+  /** A closing line; the words "my résumé" in it become a link to the PDF. */
   resumeNote?: string;
 }
 
@@ -91,7 +99,7 @@ export const chapters: Chapter[] = [
       { kind: 'gold', text: 'First Prize, Vietnam National Physics Olympiad', year: '2023', note: 'Second Prize in Grade 11, 2022' },
       { kind: 'gold', text: 'National Champion, Bebras Vietnam Computational Thinking Challenge', year: '2020 · 2022 · 2023' },
       { kind: 'gold', text: 'Overall Champion, International Junior Math Olympiad', year: '2021' },
-      { kind: 'ring', text: 'Honorable Mention, Asian Physics Olympiad, Ulaanbaatar', year: '2023' },
+      { kind: 'ring', text: 'Honourable Mention, Asian Physics Olympiad, Ulaanbaatar', year: '2023' },
     ],
     photos: [
       {
@@ -131,15 +139,30 @@ export const chapters: Chapter[] = [
     ],
   },
   {
+    // Owner's answers, 2026-12-13: almost no programming before NUS; the reason for switching is
+    // "I enjoy overcoming the odds and I love writing code to create realistically useful projects".
+    // The TA role, Dean's List and internship may be named in one line each; details stay on the résumé.
     id: 'ch-2024',
-    year: '2024',
+    year: '2024–now',
     place: 'Singapore',
-    title: 'Physics to computer science',
+    title: 'Physics to code, from scratch',
     paragraphs: [
-      'In August 2024 I started Computer Science at NUS on an ASEAN Undergraduate Scholarship, five years after I competed at SIMOC here.',
+      'In August 2024 I started Computer Science at NUS on an ASEAN Undergraduate Scholarship, five years after I competed at SIMOC here. I had written almost no code before.',
+      'Why switch? I enjoy overcoming the odds, and I love writing code that turns into something genuinely useful.',
     ],
-    results: [],
-    photos: [],
-    resumeNote: 'Internship, teaching and coursework projects are on my résumé.',
+    results: [
+      { kind: 'plain', text: 'Teaching Assistant, CS1231S Discrete Structures, NUS', year: '2025' },
+      { kind: 'plain', text: "Dean's List, NUS", year: 'AY2025/26 Sem 2' },
+      { kind: 'plain', text: 'Software Engineering Intern, Aastar Trading', year: 'Jun – Dec 2026' },
+    ],
+    photos: [
+      {
+        src: recent,
+        frame: 'portrait',
+        alt: 'Duong today, smiling in a white T-shirt on the open deck of a boat under a cloudy sky.',
+        caption: 'Off the clock.',
+      },
+    ],
+    resumeNote: 'The details are on my résumé.',
   },
 ];

@@ -20,17 +20,30 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .contact { background: var(--ink); color: var(--on-ink); }
+  /* Light theme: an ink slab that closes the page. Dark theme: a panel a step darker than the
+     page, not an inverted light slab, which glared at the end of a dark page. */
+  .contact {
+    --bg: var(--ink);
+    --fg: var(--on-ink);
+    background: var(--bg); color: var(--fg);
+  }
+  @media (prefers-color-scheme: dark) {
+    .contact {
+      --bg: oklch(0.15 0.02 262);
+      --fg: var(--ink);
+      border-top: 1px solid var(--rule);
+    }
+  }
   .wrap { padding-block: var(--section); display: grid; gap: var(--space-l); }
-  h2 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; max-width: 22ch; }
-  p { max-width: 52ch; }
-  a { color: var(--on-ink); text-decoration-color: var(--phuong); }
+  h2 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; max-width: 13.05em; }
+  p { max-width: 35.2em; }
+  a { color: var(--fg); text-decoration-color: var(--phuong); }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); }
-  .actions :global(.btn-primary), .btn-light { background: var(--on-ink); color: var(--ink); border: 1.5px solid var(--on-ink); }
+  .actions :global(.btn-primary), .btn-light { background: var(--fg); color: var(--bg); border: 1.5px solid var(--fg); }
   .actions :global(.btn-primary:hover), .btn-light:hover { background: var(--phuong); border-color: var(--phuong); color: var(--on-ink); }
-  .actions :global(.status) { color: var(--on-ink); }
-  .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); font-weight: 500; }
+  .actions :global(.status) { color: var(--fg); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-l); font-weight: 600; }
   .links a { padding-block: 0.4rem; }
   .fine { font-size: 0.78rem; opacity: 0.75; }
-  .contact :focus-visible { outline-color: var(--on-ink); }
+  .contact :focus-visible { outline-color: var(--fg); }
 </style>

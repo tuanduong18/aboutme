@@ -5,13 +5,19 @@ import { profile } from '../data/profile';
 ---
 <figure class="band">
   <!-- Full frame, never cropped. -->
-  <Image
-    src={flatlay}
-    alt="Dozens of medals laid out edge to edge on their ribbons, with the IPhO 2023 silver in the centre."
-    widths={[640, 960, 1280, 1600, 2047]}
-    sizes="100vw"
-    class="img"
-  />
+  <div class="stage">
+    <Image
+      src={flatlay}
+      alt="Dozens of medals laid out edge to edge on their ribbons, with the IPhO 2023 silver in the centre."
+      widths={[640, 960, 1280, 1600, 2047]}
+      sizes="100vw"
+      class="img"
+    />
+    <!-- Signature moment: as the band reaches the middle of the screen, the other medals dim and
+         the IPhO silver keeps the light, the page's headline in one image. Decorative only. -->
+    <div class="spot" aria-hidden="true"></div>
+    <div class="ring" aria-hidden="true"></div>
+  </div>
   <figcaption class="wrap">
     By 2023, <a href={profile.vov} rel="noopener">VOV</a> counted more than 80 gold medals and championship cups. The IPhO silver sits in the middle.
   </figcaption>
@@ -21,4 +27,58 @@ import { profile } from '../data/profile';
   .band { margin-bottom: var(--section); }
   .img { width: 100%; height: auto; background: var(--surface); }
   figcaption { max-width: var(--wide); margin-top: var(--space-xs); }
+
+  /* Where the IPhO medal is in medal-flatlay.jpg (2047x1148), fitted to the disc's edges on a
+     3x zoom: left 919, right 1090, top 613, bottom 783 px. Centre (1004.7, 698.3), radius 85 px,
+     i.e. 49.08% / 60.83% of the frame and 4.17% of its width. Re-measure if the photo changes. */
+  .stage {
+    --x: 49.08%;
+    --y: 60.83%;
+    position: relative;
+    container-type: inline-size;
+    view-timeline-name: --band;
+  }
+  .spot,
+  .ring { position: absolute; pointer-events: none; opacity: 0; }
+  .spot {
+    inset: 0;
+    background: radial-gradient(circle 6.2cqi at var(--x) var(--y), transparent 74%, rgb(8 10 16 / 0.62) 100%);
+  }
+  .ring {
+    left: var(--x);
+    top: var(--y);
+    width: 9.2cqi; /* radius 4.6cqi: just outside the medal (4.17cqi), on the edge of the clear zone */
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border: 2px solid var(--phuong);
+    border-radius: 50%;
+  }
+
+  /* Progressive enhancement: browsers without scroll-driven animations, and anyone who asks for
+     reduced motion, see the plain photo.
+     Longhands on purpose: the build's CSS minifier folded `animation: linear both` plus
+     `animation-timeline` into `animation: none`, which silently killed the effect. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .spot,
+      .ring {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --band;
+        animation-range: cover 15% cover 85%;
+      }
+      .spot { animation-name: spot; }
+      .ring { animation-name: ring; }
+    }
+  }
+  @keyframes spot {
+    0% { opacity: 0; }
+    45%, 75% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes ring {
+    0% { opacity: 0; scale: 1.35; }
+    45%, 75% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: 1; }
+  }
 </style>

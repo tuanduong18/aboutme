@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { Chapter } from '../data/journey';
-import { profile } from '../data/profile';
+import { profile, resume } from '../data/profile';
 
 interface Props {
   chapter: Chapter;
@@ -9,6 +9,12 @@ interface Props {
 }
 const { chapter: c, flip = false } = Astro.props;
 const hasPics = c.photos.length > 0;
+
+// "…on my résumé." → the words "my résumé" link to the PDF (plain text if it's missing).
+const resumeWords = 'my résumé';
+const [noteBefore, noteAfter] = c.resumeNote?.includes(resumeWords)
+  ? c.resumeNote.split(resumeWords)
+  : [c.resumeNote, undefined];
 ---
 <article class:list={['chapter', { flip, solo: !hasPics }]} aria-labelledby={c.id}>
   <div class="text">
@@ -45,7 +51,13 @@ const hasPics = c.photos.length > 0;
       </ul>
     )}
 
-    {c.resumeNote && <p class="resume-note">{c.resumeNote}</p>}
+    {c.resumeNote && (
+      <p class="resume-note">
+        {noteAfter === undefined
+          ? noteBefore
+          : <>{noteBefore}{resume.exists ? <a href={resume.href}>{resumeWords}</a> : resumeWords}{noteAfter}</>}
+      </p>
+    )}
   </div>
 
   {hasPics && (
@@ -57,7 +69,7 @@ const hasPics = c.photos.length > 0;
             alt={ph.alt}
             widths={[360, 540, 720, 1080]}
             sizes="(min-width: 1216px) 440px, (min-width: 860px) 36vw, (min-width: 560px) 50vw, 100vw"
-            class:list={['pic', { square: ph.frame === 'square' }]}
+            class:list={['pic', { square: ph.frame === 'square', portrait: ph.frame === 'portrait' }]}
           />
           <figcaption>{ph.caption}</figcaption>
         </figure>
@@ -83,7 +95,7 @@ const hasPics = c.photos.length > 0;
   }
   .place { font-size: var(--step--1); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
   h3 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; letter-spacing: -0.015em; }
-  .body { display: grid; gap: var(--space-s); max-width: 60ch; }
+  .body { display: grid; gap: var(--space-s); max-width: 40.6em; }
 
   .quote { border-left: 3px solid var(--phuong); padding-left: var(--space-m); display: grid; gap: 0.35rem; }
   .vi { font-family: var(--display); font-style: italic; font-size: var(--step-2); line-height: 1.25; }
@@ -92,10 +104,12 @@ const hasPics = c.photos.length > 0;
 
   .results {
     list-style: none; margin: 0; padding: var(--space-s) 0 0; border-top: 1px solid var(--rule);
-    display: grid; gap: 0.55rem; max-width: 60ch;
+    display: grid; gap: 0.55rem; max-width: 40.6em;
   }
   .results li { display: grid; grid-template-columns: 0.8rem minmax(0, 1fr); gap: var(--space-s); align-items: baseline; font-size: 0.97em; }
   .results .mk { transform: translateY(0.08em); }
+  /* The dash has no height to sit on the baseline with, so lift it to the middle of the x-height. */
+  .results .mk.plain { transform: translateY(-0.34em); }
   .yr { font-family: var(--data); font-size: 0.82rem; color: var(--ink-2); white-space: nowrap; }
   .note { display: block; font-size: 0.9em; color: var(--ink-2); }
   .resume-note { font-size: var(--step--1); color: var(--ink-2); border-left: 3px solid var(--rule); padding-left: var(--space-s); }
@@ -104,4 +118,6 @@ const hasPics = c.photos.length > 0;
   @media (min-width: 560px) and (max-width: 859px) { .pics.duo { grid-template-columns: 1fr 1fr; } }
   .pic { width: 100%; height: auto; border-radius: 3px; background: var(--surface); }
   .pic.square { aspect-ratio: 1 / 1; object-fit: cover; }
+  /* Portrait photos: 4:5, anchored to the bottom so only sky is trimmed. */
+  .pic.portrait { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; }
 </style>

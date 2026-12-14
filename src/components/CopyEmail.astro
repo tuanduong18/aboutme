@@ -1,5 +1,6 @@
 ---
 // "Copy my email" button with the address shown as selectable text beside it.
+// Its behaviour lives in CopyEmailScript.astro, which Base.astro renders once at the end of the page.
 import { profile } from '../data/profile';
 
 interface Props {
@@ -21,50 +22,7 @@ const { id, variant = 'primary', showAddress = true } = Astro.props;
   .copy-email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-s); }
   .address { font-family: var(--data); font-size: 0.9rem; overflow-wrap: anywhere; }
   .status { font-size: var(--step--1); color: var(--phuong); min-height: 1.4em; }
+  /* While empty, cancel the flex gap so the button's neighbours sit at the normal spacing.
+     The element stays in place (not display: none) so screen readers still hear "Copied". */
+  .status:empty { margin-inline-start: calc(-1 * var(--space-s)); }
 </style>
-
-<!-- Inline on purpose: Astro 7.4.13 failed to resolve a bundled script in this component at build time.
-     Every copy of this component emits the script, so each root is bound only once. -->
-<script is:inline>
-  (() => {
-  const select = (el) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const sel = window.getSelection();
-    sel?.removeAllRanges();
-    sel?.addRange(range);
-  };
-
-  for (const root of document.querySelectorAll('[data-copy-root]:not([data-bound])')) {
-    root.setAttribute('data-bound', '');
-    const button = root.querySelector('[data-copy]');
-    const status = root.querySelector('[data-copy-status]');
-    const text = root.querySelector('[data-copy-text]');
-    if (!button || !status) continue;
-
-    let timer;
-    const say = (msg) => {
-      status.textContent = msg;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => (status.textContent = ''), 2600);
-    };
-    const fallback = () => {
-      if (text) {
-        select(text);
-        say('Selected. Press Ctrl+C (or ⌘C) to copy.');
-      } else {
-        say(`Couldn't copy. The address is ${button.dataset.copy ?? ''}`);
-      }
-    };
-
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy ?? '');
-        say('Copied');
-      } catch {
-        fallback();
-      }
-    });
-  }
-  })();
-</script>

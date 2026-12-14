@@ -1,13 +1,9 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/400-italic.css';
-import '@fontsource/be-vietnam-pro/500.css';
-import '@fontsource/be-vietnam-pro/600.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
+import { Font, getImage } from 'astro:assets';
+import CopyEmailScript from '../components/CopyEmailScript.astro';
 import { profile } from '../data/profile';
+import portrait from '../assets/photos/recent.jpg';
 
 interface Props {
   title?: string;
@@ -17,28 +13,33 @@ interface Props {
 
 const {
   title = `${profile.name} · IPhO medallist, NUS Computer Science`,
-  description = 'IPhO 2023 silver medallist studying Computer Science at NUS. The story behind my résumé, and what I build on my own time. Open to Summer 2027 internships.',
+  description = 'IPhO 2023 silver medallist, now studying Computer Science at NUS. Open to Summer 2027 backend and data-infrastructure internships, 10 May – 1 Aug.',
   noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
+// A real photo of the person for the ProfilePage structured data (not the medal preview image).
+const personImage = await getImage({ src: portrait, width: 600, format: 'jpg' });
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: canonical.href,
+  dateModified: new Date().toISOString(),
   mainEntity: {
     '@type': 'Person',
     name: profile.name,
     alternateName: profile.nameVi,
     url: canonical.href,
+    description: 'Computer Science student at NUS, IPhO 2023 silver medallist, looking for a Summer 2027 backend or data-infrastructure internship.',
+    image: new URL(personImage.src, Astro.site).href,
     affiliation: { '@type': 'CollegeOrUniversity', name: profile.school },
     sameAs: [profile.linkedin, profile.github],
     award: [
       'International Physics Olympiad 2023, Silver Medal',
       'Vietnam National Physics Olympiad 2023, First Prize',
-      'Asian Physics Olympiad 2023, Honorable Mention',
+      'Asian Physics Olympiad 2023, Honourable Mention',
       'Bebras Vietnam Computational Thinking Challenge, National Champion (2020, 2022, 2023)',
     ],
   },
@@ -50,9 +51,17 @@ const jsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    <!-- Fonts: see the fonts setting in astro.config.mjs. No preload: the @font-face rules are
+         inline here, so the browser requests the fonts early anyway, and in Lighthouse's slow-4G
+         run a preload competed with the CSS and delayed first paint (FCP 0.9 s → 2.0 s). The
+         size-matched fallbacks keep the swap from moving anything. -->
+    <Font cssVariable="--font-newsreader" />
+    <Font cssVariable="--font-be-vietnam-pro" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1a1f2b" media="(prefers-color-scheme: dark)" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -74,5 +83,6 @@ const jsonLd = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
+    <CopyEmailScript />
   </body>
 </html>
