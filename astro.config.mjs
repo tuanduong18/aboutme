@@ -1,14 +1,12 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
-// `site` drives the canonical URL and the link-preview (Open Graph) URLs.
-// Order: SITE_URL if you set it (e.g. a custom domain) → Vercel's production domain,
-// which Vercel exposes at build time → a placeholder for local builds.
-const site =
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://example.com');
+// `site` drives the canonical URL, the link-preview (Open Graph) URLs, robots.txt and the sitemap.
+// It is the live address, so every build (production, previews, local) points search engines and
+// link previews at it. Set a SITE_URL environment variable to override it, e.g. for a custom domain.
+// Vercel's VERCEL_PROJECT_PRODUCTION_URL is not used: Vercel decides which of the project's
+// domains it names, and the first deploy got the auto-generated aboutme-lovat-ten.vercel.app.
+const site = process.env.SITE_URL ?? 'https://duong-dev.vercel.app';
 
 // Fonts go through Astro's font pipeline rather than plain @fontsource CSS imports, for two reasons:
 // 1. Each family lists fallback fonts sized to match it (defined at the top of global.css), so

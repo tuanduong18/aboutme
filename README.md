@@ -59,9 +59,8 @@ The site is static, so Vercel needs no adapter. It detects Astro and runs `npm r
 2. On vercel.com: sign in with GitHub → **Add New… → Project** → import the repo → **Deploy**. Keep the detected settings: framework Astro, build `npm run build`, output `dist`.
 3. Every push to `main` redeploys production. Every other branch or pull request gets its own preview URL.
 
-**Site address:** `astro.config.mjs` picks up the address on its own.
-- On Vercel it uses the production domain (`VERCEL_PROJECT_PRODUCTION_URL`), which becomes your custom domain once you add one under Project → Settings → Domains.
-- To force a specific address, set a `SITE_URL` environment variable in Vercel.
+**Site address:** the live site is https://duong-dev.vercel.app, set in `astro.config.mjs`. It drives the canonical URL, link previews, robots.txt and the sitemap.
+- To move to a custom domain, add it under Project → Settings → Domains, then change the address in `astro.config.mjs` (or set a `SITE_URL` environment variable in Vercel) and redeploy.
 
 ## Before sharing the link
 
