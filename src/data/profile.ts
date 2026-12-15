@@ -1,6 +1,6 @@
 // Facts about Duong used across the site. Every claim here traces to docs/content-inventory.md.
 // The site is an add-on to the résumé, so résumé content (internship details, TA role, coursework
-// projects, skills, CAP) deliberately stays off the page beyond a one-line pointer.
+// projects, skills, GPA) deliberately stays off the page beyond a one-line pointer.
 import fs from 'node:fs';
 import path from 'node:path';
 

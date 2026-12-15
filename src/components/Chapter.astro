@@ -44,7 +44,9 @@ const [noteBefore, noteAfter] = c.resumeNote?.includes(resumeWords)
             <span>
               {r.text}
               {r.year && <> <span class="yr">{r.year}</span></>}
-              {r.note && <span class="note">{r.note}</span>}
+              {/* The leading space keeps text-only readers (search snippets, copy-paste) from
+                  running the note into the year; on screen the note is display:block anyway. */}
+              {r.note && <> <span class="note">{r.note}</span></>}
             </span>
           </li>
         ))}

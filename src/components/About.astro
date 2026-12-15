@@ -1,5 +1,54 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { profile } from '../data/profile';
+// Facts: the user, 2026-12-15 (context/personal.md).
+// RC4: lived there in Years 1–2; at the Inter-House Games in Year 1 (Sep 2024) played dodgeball
+// (1st) and volleyball (3rd) for Aquila, which won overall. VNCNUS: co-leader (OGL) of OG4 at the
+// freshmen orientation camp; the date is unconfirmed, so it stays off the page.
+// PDPA rule (user): everyone else's face is blurred in the image files themselves (see
+// scripts/prepare-images.mjs), and no one else is named in captions or alt text.
+import ihg from '../assets/photos/rc4-ihg-2024.jpg';
+import dodgeball from '../assets/photos/rc4-dodgeball-team.jpg';
+import ogPoster from '../assets/photos/foc-og4-poster.jpg';
+import ogGroup from '../assets/photos/foc-og4-group.jpg';
+import ride from '../assets/photos/night-ride.jpg';
+
+interface Shot { src: ImageMetadata; alt: string; caption: string }
+// Each row is laid out at one shared height, so every photo keeps its whole frame (no cropping).
+const rows: Shot[][] = [
+  [
+    {
+      src: dodgeball,
+      alt: "Duong, third from the right, with eight teammates in black Team Aquila T-shirts, index fingers raised, under RC4's house banners. The teammates' faces are blurred.",
+      caption: "Aquila's dodgeball team: first at the Inter-House Games.",
+    },
+    {
+      src: ogPoster,
+      alt: "A poster with a big yellow “OG4”: Duong and the group's co-leader sitting cross-legged, each covering one eye. The co-leader's face and name are blurred.",
+      caption: 'The OG4 poster, with my co-leader.',
+    },
+  ],
+  [
+    {
+      src: ogGroup,
+      alt: "Duong, front row centre in a black T-shirt, with thirteen others from the orientation group on a sports field, most making peace signs. The others' faces are blurred.",
+      caption: 'My orientation group at the camp.',
+    },
+    {
+      src: ride,
+      alt: "Duong, fifth from the left in a white shirt, with ten friends and their bicycles on a grassy bank at night. The friends' faces are blurred.",
+      caption: 'My first time night cycling, with friends.',
+    },
+  ],
+];
+const ratio = (s: Shot) => s.src.width / s.src.height;
+// The gallery is about 828px wide beside the text (1100px+), about 90vw below that, full width on phones.
+const sizesFor = (s: Shot, row: Shot[]) => {
+  const share = ratio(s) / row.reduce((sum, x) => sum + ratio(x), 0);
+  return `(min-width: 1100px) ${Math.round(828 * share)}px, (min-width: 560px) ${Math.round(90 * share)}vw, 100vw`;
+};
+const widthsFor = (s: Shot) => [400, 600, 800, 1200].filter((w) => w < s.src.width).concat(s.src.width);
 ---
 <section class="about" id="about" aria-labelledby="about-title">
   <div class="wrap">
@@ -8,6 +57,31 @@ import { profile } from '../data/profile';
       <div class="text">
         <p>I'm {profile.preferredName} (<span class="vn" lang="vi">{profile.nameVi}</span>). I grew up in Hải Phòng, the port city in northern Vietnam known for its red flame trees, which is where this page's red comes from. I've been based in Singapore since 2024.</p>
         <p><b>Off the clock:</b> football, badminton, swimming, and <span lang="vi">đá cầu</span>, the Vietnamese game of keeping a shuttlecock in the air with your feet.</p>
+        <p><b>At RC4,</b> the NUS residential college I lived in for my first two years, I played dodgeball and volleyball for my house, Aquila, at the 2024 Inter-House Games. We won dodgeball, came third in volleyball, and Aquila took the overall title.</p>
+        <p><b>Orientation leader:</b> I co-led an orientation group at the freshmen camp of VNCNUS, the Vietnamese community at NUS.</p>
+      </div>
+      <figure class="ihg">
+        <Image
+          src={ihg}
+          alt="Duong smiling in a black T-shirt, holding a silver cup and the RC4 Inter-House Games champions' shield, in front of a silver tinsel curtain."
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 760px) 16rem, (min-width: 480px) 24rem, 100vw"
+          class="pic"
+        />
+        <figcaption>With Aquila's cup and shield after the Inter-House Games, September 2024.</figcaption>
+      </figure>
+      <div class="gallery">
+        {rows.map((row) => (
+          <div class="row">
+            {row.map((s) => (
+              <figure style={`flex-grow: ${ratio(s).toFixed(4)}`}>
+                <Image src={s.src} alt={s.alt} widths={widthsFor(s)} sizes={sizesFor(s, row)} class="pic" />
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ))}
+        <p class="privacy">Other people's faces are blurred to protect their privacy.</p>
       </div>
     </div>
   </div>
@@ -16,9 +90,39 @@ import { profile } from '../data/profile';
 <style>
   .wrap { padding-block: 0 var(--section); }
   .inner { display: grid; gap: var(--space-m); border-top: 1px solid var(--ink); padding-top: var(--space-m); }
-  @media (min-width: 760px) { .inner { grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-xl); } }
+  /* Wide screens: the heading and the trophy photo share the narrow left column; the text runs beside
+     them, with the gallery under it (across both columns below 1100px). The middle row is 1fr so the
+     text's extra height lands there, not between the heading and the photo. */
+  @media (min-width: 760px) {
+    .inner {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      grid-template-areas: 'head text' 'ihg text' 'ihg gallery';
+      grid-template-rows: auto 1fr auto;
+      column-gap: var(--space-xl);
+    }
+    h2 { grid-area: head; }
+    .text { grid-area: text; }
+    .ihg { grid-area: ihg; }
+    .gallery { grid-area: gallery; }
+  }
+  @media (min-width: 760px) and (max-width: 1099px) {
+    .inner { grid-template-areas: 'head text' 'ihg text' 'gallery gallery'; }
+  }
   h2 { font-family: var(--display); font-weight: 500; font-size: var(--step-3); line-height: 1.1; }
-  .text { display: grid; gap: var(--space-m); max-width: 41.9em; font-size: var(--step-1); line-height: 1.55; }
+  .text { display: grid; gap: var(--space-m); max-width: 41.9em; font-size: var(--step-1); line-height: 1.55; align-content: start; }
   .vn { font-family: var(--display); font-style: italic; }
   b { font-weight: 600; }
+  figure { margin: 0; }
+  .ihg { max-width: 24rem; }
+  .pic { width: 100%; height: auto; border-radius: 3px; background: var(--surface); }
+
+  .gallery { display: grid; gap: var(--space-m); margin-top: var(--space-s); }
+  /* Phones: one photo per line. From 560px each row shares one height: flex-grow is the photo's
+     width-to-height ratio and the basis is 0, so widths come out in proportion and heights match. */
+  .row { display: grid; gap: var(--space-m); }
+  @media (min-width: 560px) {
+    .row { display: flex; gap: var(--space-s); align-items: flex-start; }
+    .row figure { flex-basis: 0; min-width: 0; }
+  }
+  .privacy { font-size: var(--step--1); color: var(--ink-2); }
 </style>

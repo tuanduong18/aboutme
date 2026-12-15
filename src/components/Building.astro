@@ -3,6 +3,10 @@
 // Facts: context/projects/ultimate-tracker.md, refreshed from the public repo on 2026-12-13
 // (6 ADRs, Android 0.2.0 released 23 Nov 2026, Sentry no longer used). Only the finance domain
 // is built; don't oversell. Say it's for the owner's own use; don't imply other users.
+// VIBECODED (user, 2026-12-15): Claude Code wrote most of the code. Never say "I wrote" or
+// "I built" about its code, and don't quote line counts. The user's own part: product and
+// architecture decisions, the 6 ADRs (text written by the user), the CI and pre-commit
+// guardrails, and reading the key code (backend, migrations, auth, money handling).
 import { Image } from 'astro:assets';
 import shot from '../assets/photos/ultimate-tracker.png';
 
@@ -11,8 +15,8 @@ const repo = 'https://github.com/tuanduong18/ultimate-tracker';
 <section class="build" id="building" aria-labelledby="build-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="label muted">Not on my résumé</p>
-      <h2 id="build-title">What I build on my own time</h2>
+      <p class="label muted">Side project</p>
+      <h2 id="build-title">How I build with an AI agent</h2>
     </div>
 
     <figure class="shot">
@@ -28,9 +32,9 @@ const repo = 'https://github.com/tuanduong18/ultimate-tracker';
 
     <div class="grid">
       <div>
-        <p class="meta">Solo · Since Jun 2026 · Web and Android</p>
+        <p class="meta">Solo, with Claude&nbsp;Code · Since&nbsp;Jun&nbsp;2026 · Web&nbsp;and&nbsp;Android</p>
         <h3>Ultimate Tracker</h3>
-        <p class="lead">I built Ultimate Tracker to replace BudgetBuddy, the expense app I made with a teammate for NUS Orbital, for my own day-to-day use.</p>
+        <p class="lead">On Ultimate Tracker, Claude Code is the programmer and I act as the tech lead: I decide what it does and how it's built, write the decision records and read the key code. It replaces BudgetBuddy, the expense app I made with a teammate for NUS Orbital, for my own day-to-day use.</p>
         <p>So far it covers money: expenses, categories, multi-currency budgets, subscriptions that renew into expenses, reminders and spreadsheet export. It runs on the web and as an Android app, both on the same backend. Fitness and time tracking come next.</p>
 
         <p class="go">
@@ -40,7 +44,7 @@ const repo = 'https://github.com/tuanduong18/ultimate-tracker';
 
         <div class="decision">
           <p class="label muted">One decision</p>
-          <p>The web and Android apps each kept hand-written copies of the API's types, and nothing checked them against the backend. Now both are generated from the backend's OpenAPI schema by a generator of about 240 lines I wrote (openapi-typescript didn't support TypeScript 7), and CI fails when anything drifts. As a test, renaming one field and retyping one amount caused 40 type errors on the web and 26 on Android.</p>
+          <p>The web and Android apps each kept their own copy of the API's types, and nothing checked them against the backend. I chose to generate both from the backend's OpenAPI schema; Claude Code wrote the small, dependency-free generator (openapi-typescript didn't support TypeScript 7), and CI fails when anything drifts. As a test, renaming one field and retyping one amount caused 40 type errors on the web and 26 on Android.</p>
           <p><a href={`${repo}/blob/main/docs/adr/0005-generated-api-types.md`} rel="noopener">Read the decision record</a></p>
         </div>
       </div>
@@ -48,7 +52,8 @@ const repo = 'https://github.com/tuanduong18/ultimate-tracker';
         <div><dt>Stack</dt><dd>Next.js 16 and TypeScript on Vercel · Expo (React Native) for Android · FastAPI in Docker on Render · Supabase Postgres and Auth</dd></div>
         <div><dt>Tests</dt><dd>Unit and integration tests (pytest) against a real Postgres in CI, plus test suites for both apps</dd></div>
         <div><dt>CI</dt><dd>One pipeline each for the backend, web and Android. Every migration must apply, reverse cleanly, leave a single head and match the models</dd></div>
-        <div><dt>Decisions</dt><dd><a href={`${repo}/tree/main/docs/adr`} rel="noopener"><span class="mono">6</span> architecture decision records</a> in the repo</dd></div>
+        <div><dt>Decisions</dt><dd><a href={`${repo}/tree/main/docs/adr`} rel="noopener"><span class="mono">6</span> architecture decision records</a>, written by me</dd></div>
+        <div><dt>Guardrails</dt><dd>Pre-commit hooks and CI checks that catch bad output</dd></div>
       </dl>
     </div>
   </div>
